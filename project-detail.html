@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Virtual Walkthrough - Smilz Plz</title>
+    <meta name="description" content="Detailed view of a featured project by Smilz Plz.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-accent: #FF6B35;
+            --secondary-accent: #FFB800;
+            --background-dark: #1a1a1a;
+            --background-light: #ffffff;
+            --text-dark: #2d2d2d;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --like-color: #28a745; /* Green for like */
+            --dislike-color: #dc3545; /* Red for dislike */
+            --header-height: 80px;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--background-dark);
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--background-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--background-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-accent);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-accent);
+            color: var(--background-light);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Hero Section */
+        .project-hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+            margin-top: var(--header-height); /* Push below fixed header */
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-accent);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 500px;
+            height: 500px;
+            background: var(--secondary-accent);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 300px;
+            height: 300px;
+            background: #ff4500;
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -50px) rotate(90deg); }
+            50% { transform: translate(-30px, 30px) rotate(180deg); }
+            75% { transform: translate(30px, 50px) rotate(270deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .project-category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid var(--primary-accent);
+            color: var(--primary-accent);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-category-badge {
+            transform: translateY(-30px);
+        }
+
+        .project-title-hero {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 900;
+            color: var(--background-light);
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            animation: fadeInScale 1s ease 0.2s forwards;
+            opacity: 0;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .project-title-hero {
+            transform: scale(0.9);
+        }
+
+        .project-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease 0.5s forwards;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        /* Main Video Hero */
+        .main-video-section {
+            padding: 100px 0;
+            background: var(--background-light);
+            position: relative;
+        }
+
+        .video-player-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .video-hero-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
+            transform: perspective(1500px) rotateX(3deg);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-hero-wrapper:hover {
+            transform: perspective(1500px) rotateX(0deg) scale(1.02);
+            box-shadow: 0 50px 120px rgba(255, 107, 53, 0.3);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: #000;
+        }
+
+        .video-container iframe,
+        .video-container video,
+        .video-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none; /* For iframe */
+        }
+
+        #main-video-tag {
+            display: none;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .video-container.video-active .play-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+         .video-container.video-active #main-poster-img {
+            display: none;
+         }
+         .video-container.video-active #main-video-tag {
+             display: block;
+         }
+
+
+        .play-overlay:hover {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+            animation: pulsePlay 2s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7);
+        }
+
+        @keyframes pulsePlay {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 30px rgba(255, 107, 53, 0);
+            }
+        }
+
+        .play-overlay:hover .play-button {
+            transform: scale(1.1);
+        }
+
+        /* Video Grid Section */
+        .video-grid-section {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .section-header.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--primary-accent), transparent);
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-top: 30px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 50px;
+            perspective: 1000px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUpFade 0.8s ease forwards;
+        }
+
+        .video-card:nth-child(1) { animation-delay: 0.1s; }
+        .video-card:nth-child(2) { animation-delay: 0.3s; }
+        .video-card:nth-child(3) { animation-delay: 0.4s; }
+        .video-card:nth-child(4) { animation-delay: 0.5s; }
+        .video-card:nth-child(5) { animation-delay: 0.6s; }
+        /* *** NEW *** Animation delay for the 6th card */
+        .video-card:nth-child(6) { animation-delay: 0.7s; }
+
+
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px) rotateX(3deg) scale(1.03);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-card-thumbnail {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .video-card-thumbnail img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .video-card:hover .video-card-thumbnail img {
+            transform: scale(1.1);
+        }
+
+        .video-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .video-card-overlay {
+            opacity: 1;
+        }
+
+        .mini-play-btn {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover .mini-play-btn {
+            transform: scale(1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .video-card-content {
+            padding: 30px;
+        }
+
+        .video-category {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary-accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .video-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .video-card-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .video-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            gap: 20px;
+        }
+
+        .video-stats {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            flex-wrap: wrap; 
+        }
+
+        .video-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .like-btn, .dislike-btn {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .like-btn:hover, .dislike-btn:hover {
+            color: var(--text-dark);
+        }
+
+        .like-btn.liked {
+            color: var(--like-color);
+        }
+
+        .dislike-btn.disliked {
+            color: var(--dislike-color);
+        }
+
+        .video-stat i {
+            transition: color 0.3s;
+        }
+        .video-stat .fa-eye {
+             color: var(--primary-accent);
+        }
+
+
+        .watch-btn {
+            color: var(--primary-accent);
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: inherit;
+            font-family: inherit;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .watch-btn:hover {
+            gap: 12px;
+        }
+
+        /* Project Info Section */
+        .project-info-section {
+            padding: 100px 0;
+            background: var(--background-light);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .project-description {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transition-delay: 0.2s; 
+        }
+        
+        .project-description.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-description h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .project-description h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: var(--primary-accent);
+            border-radius: 5px;
+        }
+
+        .project-description p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 40px;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-accent);
+            transition: all 0.3s ease;
+            
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .feature-list li:nth-child(1) { transition-delay: 0.1s; }
+        .feature-list li:nth-child(2) { transition-delay: 0.2s; }
+        .feature-list li:nth-child(3) { transition-delay: 0.3s; }
+        .feature-list li:nth-child(4) { transition-delay: 0.4s; }
+        .feature-list li:nth-child(5) { transition-delay: 0.5s; }
+        .feature-list li:nth-child(6) { transition-delay: 0.6s; }
+
+        .feature-list li.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-list li:hover {
+            transform: translateX(5px) scale(1.02);
+            background: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .feature-list i {
+            color: var(--primary-accent);
+            font-size: 1.5rem;
+            min-width: 25px;
+            margin-top: 3px;
+        }
+         .feature-list span {
+            flex-grow: 1;
+        }
+
+
+        .info-sidebar {
+            position: sticky;
+            top: 120px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border-color);
+            margin-bottom: 30px;
+
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .info-sidebar .info-card:nth-child(1) { transition-delay: 0.1s; }
+        .info-sidebar .info-card:nth-child(2) { transition-delay: 0.3s; }
+        
+        .info-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card h3::before {
+            content: '';
+            width: 6px;
+            height: 35px;
+            background: var(--primary-accent);
+            border-radius: 5px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 20px;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: var(--text-light);
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--primary-accent) 0%, #ff8c5a 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+             border-radius: 25px;
+        }
+
+        .cta-card h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .cta-card h3::before {
+            display: none;
+        }
+
+        .cta-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-accent);
+            padding: 14px 32px;
+            font-weight: 700;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--background-dark);
+            color: var(--background-light);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo .logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo .logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-accent);
+        }
+
+        .footer-email {
+            color: var(--background-light);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-email:hover {
+            color: var(--primary-accent);
+        }
+
+        .footer-social a {
+            color: var(--background-light);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary-accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 80px;
+        }
+
+        .back-button i {
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .video-grid {
+                gap: 40px;
+            }
+             /* Adjust grid for better spacing on slightly smaller screens */
+            .video-grid {
+                 grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+
+        }
+
+        @media (max-width: 1024px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .info-sidebar {
+                position: static;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+             .footer-logo p {
+                margin: 0 auto;
+                max-width: 400px;
+            }
+             .footer-social {
+                margin-top: 15px;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+
+            .project-hero {
+                padding: 120px 0 60px;
+                 margin-top: 65px; /* Adjust for mobile header height */
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .project-title-hero {
+                font-size: 2.5rem;
+                letter-spacing: -1px;
+            }
+             .project-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .video-card-thumbnail img {
+                height: 220px;
+            }
+
+            .section-header {
+                 margin-bottom: 60px;
+            }
+             .project-info-section, .video-grid-section, .main-video-section {
+                 padding: 80px 0;
+            }
+             /* Adjust footer grid for mobile */
+            .footer-content {
+                 grid-template-columns: 1fr;
+                 text-align: center;
+            }
+             .footer-logo p {
+                 margin: 15px auto 0; /* Center paragraph */
+             }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html#hero" class="logo">
+                <img src="logo/Smilz Plz-w.png" alt="Smilz Plz Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="project-detail.html" class="nav-link">3D Animation</a></li>
+                <li><a href="motion.html" class="nav-link">Motion Graphics</a></li>
+                <li><a href="development-projects.html" class="nav-link">Dev Projects</a></li>
+                <li><a href="graphicpage.html" class="nav-link">Graphic Design</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+            </ul>
+            <a href="mailto:arishnatarajan29@gmail.com" class="btn btn-primary">Let's Collaborate</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="hero-bg-shapes">
+                <div class="shape shape1"></div>
+                <div class="shape shape2"></div>
+                <div class="shape shape3"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="project-category-badge">
+                        <i class="fas fa-cube"></i>
+                        3D ANIMATION SHOWCASE
+                    </div>
+                    <h1 class="project-title-hero">Pain of Works</h1>
+                    <p class="project-subtitle">An immersive collection of 3D experiences powered by Unreal Engine 5</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-video-section" id="main-video-player-section">
+            <div class="container">
+                <div class="video-player-container"> 
+                    <div class="video-hero-wrapper">
+                        <div class="video-container" id="main-video-container" data-main-video-src="videos/main-campus-tour.mp4"> 
+                            <img src="Images/ANIMATION_IMAGE/CAMPUS_IMAG.png" alt="Main Campus Walkthrough Thumbnail" id="main-poster-img">
+                            
+                            <video id="main-video-tag" controls poster="Images/ANIMATION_IMAGE/CAMPUS_IMAG.png">
+                                <source src="videos/maths_chapter.mp4" type="video/mp4"> Your browser does not support the video tag.
+                            </video>
+                            <div class="play-overlay" id="main-play-overlay">
+                                <div class="play-button">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Project Highlights</h2>
+                    <p class="section-subtitle">Explore different perspectives and features of the virtual campus</p>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <img src="Images/ANIMATION_IMAGE/CAMPUS_IMAG.png" alt="Campus Overview">
+                            <div class="video-card-overlay">
+                                <div class="mini-play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="video-duration">2:40</span>
+                        </div>
+                        <div class="video-card-content">
+                            <span class="video-category">Main Campus</span>
+                            <h3 class="video-card-title">Complete College Tour</h3>
+                            <p class="video-card-description">Showcasing the entire campus and architecture in stunning detail.</p>
+                            <div class="video-card-footer">
+                                <div class="video-stats">
+                                    <div class="video-stat"><i class="fas fa-eye"></i><span>3.1K</span></div>
+                                    <div class="video-stat like-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span class="like-count">245</span>
+                                    </div>
+                                    <div class="video-stat dislike-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                        <span class="dislike-count">12</span>
+                                    </div>
+                                </div>
+                                <button class="watch-btn" 
+                                        data-video-src="videos/dsce_video.mov"  /* DUMMY PATH */
+                                        data-poster-src="Images/ANIMATION_IMAGE/CAMPUS_IMAG.png">
+                                    Watch Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <img src="Images/ANIMATION_IMAGE/fight ani.png" alt="Campus Fight ">
+                            <div class="video-card-overlay">
+                                <div class="mini-play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="video-duration">2:20</span>
+                        </div>
+                        <div class="video-card-content">
+                            <span class="video-category">Outdoor</span>
+                            <h3 class="video-card-title">Campus Fight Animation</h3>
+                            <p class="video-card-description">Beautiful outdoor spaces featuring landscaped gardens and recreational areas.</p>
+                            <div class="video-card-footer">
+                                <div class="video-stats">
+                                    <div class="video-stat"><i class="fas fa-eye"></i><span>2.8K</span></div>
+                                    <div class="video-stat like-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span class="like-count">198</span>
+                                    </div>
+                                    <div class="video-stat dislike-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                        <span class="dislike-count">5</span>
+                                    </div>
+                                </div>
+                                <button class="watch-btn" 
+                                        data-video-src="videos/cartoon_ani.mp4"  /* DUMMY PATH */
+                                        data-poster-src="Images/ANIMATION_IMAGE/fight ani.png">
+                                    Watch Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <img src="Images/ANIMATION_IMAGE/deer.png" alt="Natural">
+                            <div class="video-card-overlay">
+                                <div class="mini-play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="video-duration">00:21</span>
+                        </div>
+                        <div class="video-card-content">
+                            <span class="video-category">Natural</span>
+                            <h3 class="video-card-title">Forest with deer</h3>
+                            <p class="video-card-description">Beautiful Night with attractive Scenes</p>
+                            <div class="video-card-footer">
+                                <div class="video-stats">
+                                    <div class="video-stat"><i class="fas fa-eye"></i><span>3.5K</span></div>
+                                    <div class="video-stat like-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span class="like-count">280</span>
+                                    </div>
+                                    <div class="video-stat dislike-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                        <span class="dislike-count">30</span>
+                                    </div>
+                                </div>
+                                 <button class="watch-btn" 
+                                        data-video-src="videos/GOAT ANIMATION.mp4"  /* DUMMY PATH */
+                                        data-poster-src="Images/ANIMATION_IMAGE/deer.png">
+                                    Watch Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <img src="Images/ANIMATION_IMAGE/car.png" alt="car Animation">
+                            <div class="video-card-overlay">
+                                <div class="mini-play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="video-duration">00:49</span>
+                        </div>
+                        <div class="video-card-content">
+                            <span class="video-category">Car</span>
+                            <h3 class="video-card-title">Day to Night Transition</h3>
+                            <p class="video-card-description">Experience the dynamic lighting system with realistic day-night cycle transitions.</p>
+                            <div class="video-card-footer">
+                                <div class="video-stats">
+                                    <div class="video-stat"><i class="fas fa-eye"></i><span>5.1K</span></div>
+                                    <div class="video-stat like-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span class="like-count">412</span>
+                                    </div>
+                                    <div class="video-stat dislike-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                        <span class="dislike-count">15</span>
+                                    </div>
+                                </div>
+                                 <button class="watch-btn" 
+                                        data-video-src="videos/CAR ANIMATION.mp4"  /* DUMMY PATH */
+                                        data-poster-src="Images/ANIMATION_IMAGE/car.png">
+                                    Watch Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <img src="Images/ANIMATION_IMAGE/MATHS.png" alt="MATHS">
+                            <div class="video-card-overlay">
+                                <div class="mini-play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="video-duration">00:52</span>
+                        </div>
+                        <div class="video-card-content">
+                            <span class="video-category">LOVE</span>
+                            <h3 class="video-card-title">Love Failure</h3>
+                            <p class="video-card-description">See how the VR version provides an immersive first-person campus exploration.</p>
+                            <div class="video-card-footer">
+                                <div class="video-stats">
+                                    <div class="video-stat"><i class="fas fa-eye"></i><span>6.3K</span></div>
+                                    <div class="video-stat like-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span class="like-count">520</span>
+                                    </div>
+                                    <div class="video-stat dislike-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                        <span class="dislike-count">78</span>
+                                    </div>
+                                </div>
+                                 <button class="watch-btn" 
+                                        data-video-src="videos/maths chapter.mp4"  /* DUMMY PATH */
+                                        data-poster-src="Images/ANIMATION_IMAGE/MATHS.png">
+                                    Watch Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <img src="Images/arishintro.png" alt="New Project"> <div class="video-card-overlay">
+                                <div class="mini-play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="video-duration">00:50</span> </div>
+                        <div class="video-card-content">
+                            <span class="video-category">Animation</span> <h3 class="video-card-title">Car Chasing</h3> <p class="video-card-description">Most Powerful Car Chasing with Real Character</p> <div class="video-card-footer">
+                                <div class="video-stats">
+                                    <div class="video-stat"><i class="fas fa-eye"></i><span>1.2K</span></div> <div class="video-stat like-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span class="like-count">150</span> </div>
+                                    <div class="video-stat dislike-btn">
+                                        <i class="fas fa-thumbs-down"></i>
+                                        <span class="dislike-count">8</span> </div>
+                                </div>
+                                 <button class="watch-btn" 
+                                        data-video-src="videos/carchase.mp4"  /* DUMMY PATH */
+                                        data-poster-src="Images/arishintro.png"> Watch Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                     </div>
+            </div>
+        </section>
+
+        <section class="project-info-section">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="project-description">
+                        <h2>About The Project</h2>
+                        <p>This project involved creating an immersive 3D animated tour of a college campus using Unreal Engine 5. The goal was to provide prospective students with a realistic and engaging virtual experience that showcases the campus environment in stunning detail.</p>
+                        
+                        <p>We focused on creating highly detailed environments, realistic lighting, and smooth camera movements to simulate an actual walkthrough. The project combines cutting-edge rendering techniques with interactive storytelling to deliver an unforgettable virtual tour experience.</p>
+
+                        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; margin-top: 50px; margin-bottom: 25px; color: var(--text-dark);">Key Features</h3>
+                        
+                        <ul class="feature-list" id="feature-list">
+                            <li><i class="fas fa-check-circle"></i><span>Realistic environment rendering using Unreal Engine 5's Nanite and Lumen technology</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Smooth, cinematic camera paths with professional-grade motion design</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Interactive elements and information points throughout the campus</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Optimized for both web streaming and VR viewing experiences</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Dynamic day-night cycle with realistic lighting transitions</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Multiple viewing angles and perspectives for comprehensive coverage</span></li>
+                        </ul>
+                    </div>
+
+                    <aside class="info-sidebar" id="info-sidebar">
+                        <div class="info-card">
+                            <h3>Project Info</h3>
+                            <div class="info-item">
+                                <span class="info-label">Client</span>
+                                <span class="info-value">Personal</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Category</span>
+                                <span class="info-value">3D Animation</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Total Videos</span>
+                                <span class="info-value">6 Segments</span> </div>
+                            <div class="info-item">
+                                <span class="info-label">Total Duration</span>
+                                <span class="info-value">Approx 12.75 min</span> </div>
+                            <div class="info-item">
+                                <span class="info-label">Resolution</span>
+                                <span class="info-value">4K UHD</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Software</span>
+                                <span class="info-value">Unreal Engine 5<br>Blender</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card cta-card">
+                            <h3>Interested in a Similar Project?</h3>
+                            <p>Let's bring your vision to life with cutting-edge 3D animation and virtual experiences.</p>
+                            <a href="mailto:arishnatarajan29@gmail.com" class="btn btn-white">Get In Touch</a>
+                        </div>
+                    </aside>
+                </div>
+
+                <div style="text-align: center;">
+                     <a href="index.html#projects" class="btn btn-primary back-button">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to All Projects
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html#hero" class="logo">
+                        <img src="logo/Smilz Plz-w.png" alt="Smilz Plz Logo">
+                    </a>
+                    <p>Bringing stories to life through AI, animation, and code.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get in Touch</h4>
+                    <p>Ready to collaborate?</p>
+                    <a href="mailto:arishnatarajan29@gmail.com" class="footer-email">arishnatarajan29@gmail.com</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Me</h4>
+                    <a href="https://github.com/ArishkumarN" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/arishkumar-n-developer29" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/smilz_plz?igsh=dXV6ZXNrbTBkeDZ5" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smilz Plz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. Video Player Logic ---
+            const mainVideoContainer = document.getElementById('main-video-container');
+            const mainVideoTag = document.getElementById('main-video-tag');
+            const mainPosterImg = document.getElementById('main-poster-img');
+            const mainPlayOverlay = document.getElementById('main-play-overlay');
+            const watchButtons = document.querySelectorAll('.watch-btn');
+            const mainVideoPlayerSection = document.getElementById('main-video-player-section');
+
+            // Set initial video source
+            if (mainVideoContainer && mainVideoTag) {
+                const initialSrc = mainVideoContainer.dataset.mainVideoSrc;
+                const sourceElement = mainVideoTag.querySelector('source');
+                if (initialSrc) {
+                    if (sourceElement) {
+                        sourceElement.src = initialSrc;
+                    } else {
+                        mainVideoTag.src = initialSrc;
+                    }
+                    mainVideoTag.load();
+                }
+            }
+
+            if(mainPlayOverlay) { // Check if elements exist before adding listeners
+                mainPlayOverlay.addEventListener('click', () => {
+                    if(mainVideoTag) {
+                        mainVideoTag.play();
+                        if(mainVideoContainer) mainVideoContainer.classList.add('video-active');
+                    }
+                });
+            }
+
+
+            watchButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const videoSrc = button.dataset.videoSrc;
+                    const posterSrc = button.dataset.posterSrc;
+
+                    if(mainVideoTag && mainPosterImg && mainVideoContainer && mainVideoPlayerSection && videoSrc && posterSrc) { // Check elements
+                        const sourceElement = mainVideoTag.querySelector('source');
+                        if (sourceElement) {
+                             sourceElement.src = videoSrc;
+                        } else { // If no source tag exists, set src directly (less ideal)
+                             mainVideoTag.src = videoSrc;
+                        }
+                        
+                        mainVideoTag.poster = posterSrc;
+                        mainPosterImg.src = posterSrc;
+                        mainVideoContainer.dataset.mainVideoSrc = videoSrc;
+
+                        mainVideoTag.load(); // Important to load the new source
+                        mainVideoTag.play().catch(e => console.error("Video play failed:", e)); // Play and catch errors
+                        mainVideoContainer.classList.add('video-active');
+
+                        // Scroll into view
+                        mainVideoPlayerSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
+            });
+
+            if (mainVideoTag) {
+                 mainVideoTag.addEventListener('ended', () => {
+                    if(mainVideoContainer) mainVideoContainer.classList.remove('video-active');
+                 });
+                // Optional: Remove active class on pause if desired
+                // mainVideoTag.addEventListener('pause', () => {
+                //    if(mainVideoContainer) mainVideoContainer.classList.remove('video-active');
+                // });
+            }
+
+            
+            // --- 2. Scroll Animation Logic ---
+            const animatedElements = document.querySelectorAll(
+                '#feature-list li, #info-sidebar .info-card, .video-grid-section .section-header, .project-info-section .project-description'
+            );
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% is visible
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- 3. Like/Dislike Logic ---
+            const allLikeButtons = document.querySelectorAll('.like-btn');
+            const allDislikeButtons = document.querySelectorAll('.dislike-btn');
+
+            allLikeButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent card click when clicking button
+                    const parentCardFooter = button.closest('.video-card-footer');
+                    if (!parentCardFooter) return;
+                    const dislikeButton = parentCardFooter.querySelector('.dislike-btn');
+                    handleLike(button, dislikeButton);
+                });
+            });
+
+            allDislikeButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                     e.stopPropagation(); // Prevent card click
+                    const parentCardFooter = button.closest('.video-card-footer');
+                     if (!parentCardFooter) return;
+                    const likeButton = parentCardFooter.querySelector('.like-btn');
+                    handleDislike(button, likeButton);
+                });
+            });
+
+            function handleLike(likeButton, dislikeButton) {
+                 if (!likeButton || !dislikeButton) return; // Safety check
+                const likeCountSpan = likeButton.querySelector('.like-count');
+                 if (!likeCountSpan) return;
+                let likeCount = parseInt(likeCountSpan.textContent);
+
+                if (likeButton.classList.contains('liked')) {
+                    likeButton.classList.remove('liked');
+                    likeCountSpan.textContent = Math.max(0, likeCount - 1); // Prevent negative
+                } else {
+                    likeButton.classList.add('liked');
+                    likeCountSpan.textContent = likeCount + 1;
+
+                    if (dislikeButton.classList.contains('disliked')) {
+                        const dislikeCountSpan = dislikeButton.querySelector('.dislike-count');
+                         if (!dislikeCountSpan) return;
+                        let dislikeCount = parseInt(dislikeCountSpan.textContent);
+                        dislikeButton.classList.remove('disliked');
+                        dislikeCountSpan.textContent = Math.max(0, dislikeCount - 1);
+                    }
+                }
+            }
+
+            function handleDislike(dislikeButton, likeButton) {
+                 if (!likeButton || !dislikeButton) return;
+                const dislikeCountSpan = dislikeButton.querySelector('.dislike-count');
+                 if (!dislikeCountSpan) return;
+                let dislikeCount = parseInt(dislikeCountSpan.textContent);
+
+                if (dislikeButton.classList.contains('disliked')) {
+                    dislikeButton.classList.remove('disliked');
+                    dislikeCountSpan.textContent = Math.max(0, dislikeCount - 1);
+                } else {
+                    dislikeButton.classList.add('disliked');
+                    dislikeCountSpan.textContent = dislikeCount + 1;
+
+                    if (likeButton.classList.contains('liked')) {
+                        const likeCountSpan = likeButton.querySelector('.like-count');
+                         if (!likeCountSpan) return;
+                        let likeCount = parseInt(likeCountSpan.textContent);
+                        likeButton.classList.remove('liked');
+                        likeCountSpan.textContent = Math.max(0, likeCount - 1);
+                    }
+                }
+            }
+
+        });
+    </script>
+    </body>
+</html>

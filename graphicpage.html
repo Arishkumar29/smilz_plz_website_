@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design Showcase - Smilz Plz</title>
+    <meta name="description" content="Professional graphic design portfolio featuring posters, brochures, and brand identity work.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary-accent: #FF6B35;
+            --secondary-accent: #FFB800;
+            --background-dark: #1a1a1a;
+            --background-light: #ffffff;
+            --text-dark: #2d2d2d;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background-color: var(--background-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Header */
+        .header { position: fixed; top: 0; left: 0; right: 0; background: var(--background-dark); z-index: 1000; padding: 20px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--background-light); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .logo img { height: 40px; width: auto; }
+        
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; margin: 0; padding: 0; }
+        .nav-links li { padding: 0; margin: 0; }
+        .nav-links a { font-family: var(--font-heading); color: var(--background-light); text-decoration: none; font-weight: 500; font-size: 1rem; transition: color 0.3s ease; position: relative; padding-bottom: 5px; }
+        .nav-links a:hover { color: var(--primary-accent); }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--primary-accent); transform: scaleX(0); transform-origin: center; transition: transform 0.3s ease; }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        
+        .btn { padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: inline-block; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary-accent); color: var(--background-light); box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4); }
+
+        /* Hero Section */
+        .project-hero { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); padding: 160px 0 100px; position: relative; overflow: hidden; }
+        .hero-bg-shapes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+        .shape { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; animation: float 20s ease-in-out infinite; }
+        .shape1 { width: 400px; height: 400px; background: var(--primary-accent); top: -100px; right: -100px; animation-delay: 0s; }
+        .shape2 { width: 500px; height: 500px; background: var(--secondary-accent); bottom: -150px; left: -150px; animation-delay: 5s; }
+        .shape3 { width: 300px; height: 300px; background: #ff4500; top: 50%; left: 50%; animation-delay: 10s; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(50px, -50px) rotate(90deg); } 50% { transform: translate(-30px, 30px) rotate(180deg); } 75% { transform: translate(30px, 50px) rotate(270deg); } }
+        .hero-content { position: relative; z-index: 2; text-align: center; }
+        .project-category-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 107, 53, 0.1); border: 2px solid var(--primary-accent); color: var(--primary-accent); padding: 10px 24px; border-radius: 50px; font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 30px; animation: slideDown 0.8s ease forwards; opacity: 0; transform: translateY(-30px); }
+        @keyframes slideDown { to { opacity: 1; transform: translateY(0); } }
+        .project-title-hero { font-family: var(--font-heading); font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 900; color: var(--background-light); margin-bottom: 25px; letter-spacing: -2px; line-height: 1.1; animation: fadeInScale 1s ease 0.2s forwards; opacity: 0; text-transform: uppercase; transform: scale(0.9); }
+        @keyframes fadeInScale { to { opacity: 1; transform: scale(1); } }
+        .project-subtitle { font-size: 1.3rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 50px; animation: slideDown 0.8s ease 0.5s forwards; opacity: 0; transform: translateY(-20px); }
+
+        /* Portfolio Section */
+        .portfolio-section { padding: 100px 0; background: #fafafa; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-title { font-family: var(--font-heading); font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 800; color: var(--text-dark); margin-bottom: 20px; position: relative; display: inline-block; }
+        .section-title::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 100px; height: 5px; background: linear-gradient(90deg, transparent, var(--primary-accent), transparent); border-radius: 5px; }
+        .section-subtitle { font-size: 1.2rem; color: var(--text-light); margin-top: 30px; }
+
+        /* Controls: Filters */
+        .controls-wrapper { display: flex; justify-content: center; align-items: center; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        .filter-tabs { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .filter-btn { padding: 10px 25px; border: 2px solid var(--border-color); background: white; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; color: var(--text-dark); }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary-accent); color: white; border-color: var(--primary-accent); transform: translateY(-2px); }
+        
+        /* Category Section Container (for Sliders) */
+        .portfolio-category-section { margin-bottom: 80px; display: block; opacity: 1; transition: opacity 0.3s ease; }
+        .portfolio-category-section.hidden { display: none; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .category-heading { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; margin-bottom: 40px; text-align: center; color: var(--text-dark); border-bottom: 3px solid var(--primary-accent); padding-bottom: 15px; display: inline-block; left: 50%; position: relative; transform: translateX(-50%); }
+
+        /* Card Styles */
+        .design-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); height: auto; display: flex; flex-direction: column; }
+        .design-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(255, 107, 53, 0.15); }
+        
+        .design-card-image { position: relative; overflow: hidden; background: #f5f5f5; height: 400px; display: flex; align-items: center; justify-content: center; cursor: pointer; width: 100%; }
+        .design-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .design-card:hover .design-card-image img { transform: scale(1.03); }
+        .brochure-page-swiper .design-card-image { height: 100%; }
+        .brochure-page-swiper .design-card:hover .design-card-image img { transform: none; }
+
+        .design-card-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+        .brochure-page-swiper .design-card-overlay { background: none; opacity: 1; pointer-events: none; }
+        .design-card:hover .design-card-overlay { opacity: 1; pointer-events: none; }
+        .brochure-page-swiper .view-btn { display: none; }
+        .view-btn { padding: 12px 28px; background: var(--primary-accent); color: white; border-radius: 30px; font-weight: 600; display: flex; align-items: center; gap: 8px; transform: translateY(20px); transition: all 0.3s ease; pointer-events: auto; font-size: 0.9rem; }
+        .design-card:hover .view-btn { transform: translateY(0); }
+
+        .design-type-badge { position: absolute; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.95); color: var(--primary-accent); padding: 6px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; z-index: 10; }
+        .design-card-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .design-card-title { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; line-height: 1.3; }
+        .design-card-description { color: var(--text-light); line-height: 1.6; margin-bottom: 15px; flex-grow: 1; font-size: 0.95rem; }
+        .design-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--border-color); margin-top: auto; gap: 10px; }
+        .design-specs { display: flex; gap: 12px; color: var(--text-light); font-size: 0.85rem; flex-wrap: wrap; }
+        .design-spec { display: flex; align-items: center; gap: 5px; }
+        .design-spec i { color: var(--primary-accent); font-size: 0.9em; }
+        
+        .card-actions { display: flex; align-items: center; gap: 8px; }
+        .action-btn { background: none; border: 1px solid var(--border-color); color: var(--text-light); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; }
+        .action-btn:hover { border-color: var(--primary-accent); color: var(--primary-accent); background-color: rgba(255, 107, 53, 0.05); }
+        .action-btn i { font-size: 0.8rem; pointer-events: none; }
+        .like-count, .dislike-count { font-size: 0.85rem; color: var(--text-light); font-weight: 600; min-width: 15px; text-align: right; }
+        .like-btn:hover + .like-count { color: var(--primary-accent); }
+        .dislike-btn:hover + .dislike-count { color: var(--text-dark); }
+
+        /* Lightbox Modal */
+        .lightbox { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox-content { position: relative; max-width: 90%; max-height: 90%; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .lightbox-content img { width: 100%; height: auto; max-height: 90vh; object-fit: contain; border-radius: 10px; }
+        .lightbox-close { position: absolute; top: -50px; right: 0; color: white; font-size: 40px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; }
+        .lightbox-close:hover { color: var(--primary-accent); transform: rotate(90deg); }
+
+        /* Project Info Section */
+        .project-info-section { padding: 100px 0; background: var(--background-light); }
+        .info-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px; align-items: start; }
+        .project-description h2 { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 30px; position: relative; padding-bottom: 20px; }
+        .project-description h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 80px; height: 5px; background: var(--primary-accent); border-radius: 5px; }
+        .project-description p { font-size: 1.15rem; line-height: 1.9; color: var(--text-light); margin-bottom: 25px; }
+        .feature-list { list-style: none; margin-top: 40px; padding-left: 0; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; padding: 20px; background: #f8f8f8; border-radius: 15px; border-left: 4px solid var(--primary-accent); transition: all 0.3s ease; }
+        .feature-list li:hover { transform: translateX(10px); background: white; box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15); }
+        .feature-list i { color: var(--primary-accent); font-size: 1.5rem; min-width: 25px; margin-top: 3px; }
+        .feature-list span { flex-grow: 1; }
+        .info-sidebar { position: sticky; top: 120px; }
+        .info-card { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); border: 2px solid var(--border-color); margin-bottom: 30px; }
+        .info-card h3 { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; margin-bottom: 30px; color: var(--text-dark); display: flex; align-items: center; gap: 12px; }
+        .info-card h3::before { content: ''; width: 6px; height: 35px; background: var(--primary-accent); border-radius: 5px; }
+        .info-item { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border-color); gap: 20px; }
+        .info-item:last-child { border-bottom: none; }
+        .info-label { font-weight: 700; color: var(--text-dark); flex-shrink: 0; }
+        .info-value { color: var(--text-light); text-align: right; line-height: 1.4; }
+        .cta-card { background: linear-gradient(135deg, var(--primary-accent) 0%, #ff8c5a 100%); color: white; text-align: center; padding: 40px; border-radius: 25px; }
+        .cta-card h3 { color: white; margin-bottom: 15px; }
+        .cta-card h3::before { display: none; }
+        .cta-card p { color: rgba(255, 255, 255, 0.9); margin-bottom: 25px; }
+        .btn-white { background: white; color: var(--primary-accent); padding: 14px 32px; font-weight: 700; }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+
+        /* Footer */
+        .footer { background: var(--background-dark); color: var(--background-light); padding: 80px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 50px; }
+        .footer-logo .logo { margin-bottom: 20px; }
+        .footer-logo .logo img { filter: brightness(0) invert(1); }
+        .footer-logo p { color: rgba(255, 255, 255, 0.7); line-height: 1.8; }
+        .footer h4 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-accent); }
+        .footer-email { color: var(--background-light); text-decoration: none; display: inline-block; margin-top: 10px; transition: color 0.3s; }
+        .footer-email:hover { color: var(--primary-accent); }
+        .footer-social a { color: var(--background-light); font-size: 1.5rem; margin-right: 20px; transition: all 0.3s; display: inline-block; }
+        .footer-social a:hover { color: var(--primary-accent); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.5); }
+        .back-button { display: inline-flex; align-items: center; gap: 12px; margin-top: 80px; }
+        .back-button i { transition: transform 0.3s ease; }
+        .back-button:hover i { transform: translateX(-5px); }
+
+        /* --- Shared Swiper Styles --- */
+        .portfolio-category-section .swiper { width: 100%; padding-top: 20px; padding-bottom: 60px; }
+        .portfolio-category-section .swiper-slide { width: 360px; height: auto; }
+        @media (max-width: 400px) { .portfolio-category-section .swiper-slide { width: 90%; } }
+        .portfolio-category-section .swiper-pagination-bullet { background: var(--text-dark); opacity: 0.5; }
+        .portfolio-category-section .swiper-pagination-bullet-active { background: var(--primary-accent); opacity: 1; }
+        .portfolio-category-section .swiper-button-next, .portfolio-category-section .swiper-button-prev { color: var(--primary-accent); background: rgba(255, 255, 255, 0.9); border-radius: 50%; width: 45px; height: 45px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.3s ease; margin-top: -22.5px; }
+        .portfolio-category-section .swiper-button-next:hover, .portfolio-category-section .swiper-button-prev:hover { background: white; transform: scale(1.1); }
+        .portfolio-category-section .swiper-button-next::after, .portfolio-category-section .swiper-button-prev::after { font-size: 1.3rem; font-weight: bold; }
+        
+        /* Inner Brochure Swiper Styles */
+        .brochure-page-swiper { width: 100%; height: 400px; border-radius: 25px 25px 0 0; overflow: hidden; margin-bottom: 0; padding-bottom: 0; }
+        .brochure-page-swiper .swiper-slide { width: 100%; height: 100%; }
+        .brochure-page-swiper .inner-pagination { position: absolute; bottom: 15px !important; left: 0; width: 100%; z-index: 10; }
+        .brochure-page-swiper .inner-pagination .swiper-pagination-bullet { background: #ffffff; opacity: 0.7; }
+        .brochure-page-swiper .inner-pagination .swiper-pagination-bullet-active { background: var(--primary-accent); opacity: 1; }
+        .brochure-page-swiper .inner-nav-next, .brochure-page-swiper .inner-nav-prev { color: var(--primary-accent); top: 50%; transform: translateY(-50%); width: 35px; height: 35px; background: rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: all 0.3s ease; z-index: 10; }
+        .brochure-page-swiper .inner-nav-next:hover, .brochure-page-swiper .inner-nav-prev:hover { background: #ffffff; transform: translateY(-50%) scale(1.1); }
+        .brochure-page-swiper .inner-nav-next::after, .brochure-page-swiper .inner-nav-prev::after { font-size: 1rem; font-weight: bold; }
+        .brochure-page-swiper .inner-nav-next { right: 15px; }
+        .brochure-page-swiper .inner-nav-prev { left: 15px; }
+
+        /* --- Vertical Grid Styles FIXED --- */
+        #category-grid-view { display: none; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 20px; width: 100%; }
+        #category-grid-view .design-card { width: 100% !important; margin: 0 !important; opacity: 0; animation: fadeIn 0.6s ease forwards; height: auto; }
+        /* Grid Animation Delays */
+        #category-grid-view .design-card:nth-child(1) { animation-delay: 0.05s; }
+        #category-grid-view .design-card:nth-child(2) { animation-delay: 0.1s; }
+        #category-grid-view .design-card:nth-child(3) { animation-delay: 0.15s; }
+        
+        /* Grid hiding logic for posters */
+        #category-grid-view[data-active-category="posters"] .design-card:nth-child(n+10) { display: none; }
+        #category-grid-view[data-active-category="posters"].show-all .design-card:nth-child(n+10) { display: flex; }
+
+        #category-grid-view .brochure-page-swiper { height: 350px; }
+        #category-grid-view .design-card-image { height: 350px; }
+
+        /* Show More Button */
+        #show-more-button { display: none; margin: 40px auto 0; padding: 12px 30px; background-color: var(--primary-accent); color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        #show-more-button:hover { background-color: #e05a2e; box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3); }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+             #category-grid-view { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 1024px) {
+            .info-grid { grid-template-columns: 1fr; gap: 60px; }
+            .info-sidebar { position: static; }
+            .footer-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .footer-logo p { margin: 0 auto; max-width: 400px; }
+            .footer-social { margin-top: 15px; }
+            .controls-wrapper { flex-direction: column; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .nav-links { display: none; }
+            .project-hero { padding: 120px 0 60px; }
+            .project-title-hero { font-size: 2.2rem; letter-spacing: -1px; }
+            .project-subtitle { font-size: 1rem; }
+            .design-card-image, .brochure-page-swiper, #category-grid-view .design-card-image, #category-grid-view .brochure-page-swiper { height: 300px; }
+            .section-header { margin-bottom: 50px; }
+            .project-info-section, .portfolio-section { padding: 70px 0; }
+            .filter-tabs { gap: 8px; margin-bottom: 10px;}
+            .filter-btn { padding: 8px 18px; font-size: 0.85rem; }
+            .category-heading { font-size: 1.5rem; margin-bottom: 30px; padding-bottom: 10px;}
+            .portfolio-category-section .swiper-button-next, .portfolio-category-section .swiper-button-prev { display: none; }
+            #category-grid-view { grid-template-columns: 1fr; gap: 30px; }
+            .design-card-title { font-size: 1.15rem; }
+            .design-card-description { font-size: 0.9rem; }
+            .design-card-footer { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .card-actions { width: 100%; justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">
+                <img src="logo/Smilz Plz-w.png" alt="Smilz Plz Logo">
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="project-detail.html">3D Animation</a></li>
+                <li><a href="motion.html">Motion Graphics</a></li>
+                <li><a href="development-projects.html">Dev Projects</a></li>
+                <li><a href="graphicpage.html">Graphic Design</a></li>
+                <li><a href="index.html#services">Services</a></li>
+            </ul>
+            <a href="mailto:arishnatarajan29@gmail.com" class="btn btn-primary">Let's Collaborate</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="project-hero">
+             <div class="hero-bg-shapes"><div class="shape shape1"></div><div class="shape shape2"></div><div class="shape shape3"></div></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="project-category-badge"><i class="fas fa-paint-brush"></i> GRAPHIC DESIGN PORTFOLIO</div>
+                    <h1 class="project-title-hero">Visual Identity & Print Design</h1>
+                    <p class="project-subtitle">A curated collection of posters, brochures, and brand materials</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Design Portfolio</h2>
+                    <p class="section-subtitle">Explore a diverse range of graphic design work across multiple categories</p>
+                </div>
+
+                <div class="controls-wrapper">
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">All Work</button>
+                        <button class="filter-btn" data-filter="posters">Posters</button>
+                        <button class="filter-btn" data-filter="brochures">Brochures</button>
+                        <button class="filter-btn" data-filter="branding">Branding</button>
+                        <button class="filter-btn" data-filter="social">Social Media</button>
+                    </div>
+                </div>
+
+                <div class="portfolio-slider-wrapper">
+                    <div class="portfolio-category-section" data-category-section="posters">
+                        <h3 class="category-heading">Posters</h3>
+                        <div class="swiper poster-swiper">
+                            <div class="swiper-wrapper">
+                                <script>
+                                    // Initial 30 posters generation
+                                    const posterTitles = ["Eco Awareness", "Tech Summit", "Cultural Fest", "Health Drive", "Product Launch", "Music Concert", "Workshop Invite", "Charity Fundraiser", "Sports Tournament", "Book Fair", "Fashion Show", "Corporate Seminar", "Art Exhibition", "Food Festival", "Travel Campaign", "Fitness Challenge", "Movie Premiere", "Holiday Sale", "Webinar Series", "Clean-Up Drive", "Startup Pitch", "Dance Performance", "Science Fair", "Wedding Expo", "Gaming Tournament", "Poetry Reading", "Eco Product", "Leadership Conf", "Culinary Workshop", "Retro Fest"];
+                                    const posterDescriptions = ["Promoting sustainable living.", "Innovation showcase.", "Celebrating diversity.", "Wellness tips.", "New product reveal.", "Live music event.", "Hands-on learning.", "Donation appeal.", "Action-packed sports.", "Discover new books.", "Runway teaser.", "Agenda & speakers.", "Contemporary art.", "Global cuisines.", "Exotic destinations.", "30-day transformation.", "Star cast premiere.", "Limited time offers.", "Industry trends.", "Community action.", "Entrepreneur pitch.", "Rhythmic dance.", "Science experiments.", "Venue maps.", "E-sports battle.", "Literary evening.", "Eco-stats.", "Growth networking.", "Cooking classes.", "80s music vibes."];
+
+                                    for (let i = 0; i < 30; i++) {
+                                        document.write(`
+                                            <div class="swiper-slide design-card" data-category="posters">
+                                                <div class="design-card-image" data-fullsize="sp/${i + 1}.jpg">
+                                                    <img src="sp/${i + 1}.jpg" alt="${posterTitles[i]}" onerror="this.src='https://via.placeholder.com/400x600?text=Poster+${i+1}'">
+                                                    <span class="design-type-badge">Poster</span>
+                                                    <div class="design-card-overlay"><div class="view-btn">View Full Size <i class="fas fa-expand"></i></div></div>
+                                                </div>
+                                                <div class="design-card-content">
+                                                    <h3 class="design-card-title">${posterTitles[i]}</h3>
+                                                    <p class="design-card-description">${posterDescriptions[i]}</p>
+                                                    <div class="design-card-footer">
+                                                        <div class="design-specs"><div class="design-spec"><i class="fas fa-ruler-combined"></i><span>A3</span></div><div class="design-spec"><i class="fas fa-print"></i><span>Print</span></div></div>
+                                                        <div class="card-actions"><button class="action-btn like-btn"><i class="fas fa-thumbs-up"></i></button><span class="like-count">0</span><button class="action-btn dislike-btn"><i class="fas fa-thumbs-down"></i></button><span class="dislike-count">0</span></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `);
+                                    }
+                                </script>
+                            </div>
+                            <div class="swiper-pagination"></div><div class="swiper-button-next"></div><div class="swiper-button-prev"></div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-category-section" data-category-section="brochures">
+                        <h3 class="category-heading">Brochures</h3>
+                        <div class="swiper brochure-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide design-card" data-category="brochures">
+                                    <div class="swiper brochure-page-swiper">
+                                        <div class="swiper-wrapper">
+                                            <div class="swiper-slide design-card-image" data-fullsize="brochures/ESDM brochure.jpg"><img src="brochures/ESDM brochure.jpg" alt="Cover"><span class="design-type-badge">Brochure</span></div>
+                                            <div class="swiper-slide design-card-image" data-fullsize="brochures/ESDM brochure (1).jpg"><img src="brochures/ESDM brochure (1).jpg" alt="Inside"></div>
+                                        </div>
+                                        <div class="swiper-pagination inner-pagination"></div><div class="swiper-button-next inner-nav-next"></div><div class="swiper-button-prev inner-nav-prev"></div>
+                                    </div>
+                                    <div class="design-card-content">
+                                        <h3 class="design-card-title">Corporate Bi-Fold</h3><p class="design-card-description">Clean layout.</p>
+                                        <div class="design-card-footer"><div class="design-specs"><i class="fas fa-book"></i> Print</div></div>
+                                    </div>
+                                </div>
+                                </div>
+                            <div class="swiper-pagination"></div><div class="swiper-button-next"></div><div class="swiper-button-prev"></div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-category-section" data-category-section="branding">
+                        <h3 class="category-heading">Branding</h3>
+                        <div class="swiper branding-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide design-card" data-category="branding">
+                                    <div class="design-card-image" data-fullsize="branding/1.jpg"><img src="branding/1.jpg" alt="Identity"><span class="design-type-badge">Branding</span></div>
+                                    <div class="design-card-content"><h3 class="design-card-title">Brand Identity</h3><p class="design-card-description">Complete Suite.</p></div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div><div class="swiper-button-next"></div><div class="swiper-button-prev"></div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-category-section" data-category-section="social">
+                        <h3 class="category-heading">Social Media</h3>
+                        <div class="swiper social-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide design-card" data-category="social">
+                                    <div class="design-card-image" data-fullsize="ads/1.jpg"><img src="ads/1.jpg" alt="Ads"><span class="design-type-badge">Social</span></div>
+                                    <div class="design-card-content"><h3 class="design-card-title">Instagram Ad</h3><p class="design-card-description">Digital Campaign.</p></div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div><div class="swiper-button-next"></div><div class="swiper-button-prev"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="category-grid-view"></div>
+                
+                <button id="show-more-button">Show More</button>
+
+            </div>
+        </section>
+
+        <section class="project-info-section">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="project-description">
+                        <h2>Design Philosophy</h2>
+                        <p>My approach to graphic design centers on creating visually striking work...</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i><span>Complete brand identity</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Print-ready designs</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Digital graphics</span></li>
+                        </ul>
+                    </div>
+                    <aside class="info-sidebar">
+                        <div class="info-card cta-card">
+                            <h3>Need Custom Design?</h3>
+                            <p>Let's create stunning visuals.</p>
+                            <a href="mailto:arishnatarajan29@gmail.com" class="btn btn-white">Start a Project</a>
+                        </div>
+                    </aside>
+                </div>
+                <div style="text-align: center;">
+                    <a href="index.html#projects" class="btn btn-primary back-button"><i class="fas fa-arrow-left"></i> Back to All Projects</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo"><a href="index.html" class="logo"><img src="logo/Smilz Plz-w.png" alt="Logo"></a><p>Bringing stories to life.</p></div>
+                <div class="footer-contact"><h4>Get in Touch</h4><a href="mailto:arishnatarajan29@gmail.com" class="footer-email">arishnatarajan29@gmail.com</a></div>
+                <div class="footer-social"><h4>Follow Me</h4><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 Smilz Plz. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content"><span class="lightbox-close" id="lightbox-close">&times;</span><img src="" alt="Full size design" id="lightbox-img"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            
+            const swiperInstances = {};
+            const autoplayDelay = 3500; 
+            const postersToShowInitially = 9;
+
+            // --- Reusable Swiper Configuration ---
+             const mainSwiperConfig = (containerSelector) => ({
+                loop: false, 
+                slidesPerView: 'auto',
+                spaceBetween: 40,
+                autoplay: { delay: autoplayDelay, disableOnInteraction: true, pauseOnMouseEnter: true },
+                pagination: { el: `${containerSelector} .swiper-pagination`, clickable: true },
+                navigation: { nextEl: `${containerSelector} .swiper-button-next`, prevEl: `${containerSelector} .swiper-button-prev` },
+                breakpoints: {
+                    767: { slidesPerView: 1, spaceBetween: 30, centeredSlides: true },
+                    768: { slidesPerView: 2, spaceBetween: 30, centeredSlides: false },
+                    1200: { slidesPerView: 3, spaceBetween: 40 }
+                },
+                 observer: true, observeParents: true 
+            });
+
+            // --- Config for Inner Sliders ---
+            const innerSwiperConfig = (swiperEl) => ({
+                 loop: false,
+                pagination: { el: swiperEl.querySelector('.inner-pagination'), clickable: true },
+                navigation: { nextEl: swiperEl.querySelector('.inner-nav-next'), prevEl: swiperEl.querySelector('.inner-nav-prev') },
+                effect: 'fade',
+                fadeEffect: { crossFade: true },
+                observer: true, observeParents: true
+            });
+            
+            // --- Initialize ALL Swipers ---
+            function initializeSwipers() {
+                swiperInstances.posters = new Swiper('.poster-swiper', mainSwiperConfig('.poster-swiper'));
+                swiperInstances.brochures = new Swiper('.brochure-swiper', mainSwiperConfig('.brochure-swiper'));
+                swiperInstances.branding = new Swiper('.branding-swiper', mainSwiperConfig('.branding-swiper'));
+                swiperInstances.social = new Swiper('.social-swiper', mainSwiperConfig('.social-swiper'));
+
+                document.querySelectorAll('.brochure-page-swiper').forEach((swiperEl) => {
+                   new Swiper(swiperEl, innerSwiperConfig(swiperEl));
+                });
+            }
+
+            // --- Filter Functionality & Grid View Fixes ---
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const sliderWrapper = document.querySelector('.portfolio-slider-wrapper');
+            const gridView = document.getElementById('category-grid-view');
+            const allCategorySections = document.querySelectorAll('.portfolio-category-section'); 
+            const showMoreButton = document.getElementById('show-more-button');
+            let currentFilter = 'all';
+
+            // Store original slider cards
+            const originalSliderCards = {};
+            document.querySelectorAll('.portfolio-slider-wrapper .design-card').forEach(card => {
+                 const category = card.getAttribute('data-category');
+                 if (!originalSliderCards[category]) originalSliderCards[category] = [];
+                 originalSliderCards[category].push(card); 
+            });
+
+            function filterPortfolio(filter) {
+                currentFilter = filter;
+                showMoreButton.style.display = 'none';
+                gridView.classList.remove('show-all');
+                gridView.removeAttribute('data-active-category');
+
+                if (filter === 'all') {
+                    // Show Slider View
+                    gridView.style.display = 'none';
+                    gridView.innerHTML = ''; 
+                    sliderWrapper.style.display = 'block';
+
+                    allCategorySections.forEach(section => {
+                         section.classList.remove('hidden');
+                         const sectionCategory = section.getAttribute('data-category-section');
+                         if (swiperInstances[sectionCategory]) {
+                             swiperInstances[sectionCategory].autoplay?.start();
+                             swiperInstances[sectionCategory].update(); 
+                         }
+                    });
+                    document.querySelectorAll('.portfolio-slider-wrapper .brochure-page-swiper').forEach(el => el.swiper?.update());
+                    
+                } else {
+                    // Show Grid View
+                    sliderWrapper.style.display = 'none'; 
+                    gridView.innerHTML = ''; 
+                    gridView.style.display = 'grid'; // Grid display logic
+                    gridView.setAttribute('data-active-category', filter);
+
+                    Object.values(swiperInstances).forEach(swiper => swiper?.autoplay?.stop());
+
+                    if (originalSliderCards[filter]) {
+                         const cardsToDisplay = originalSliderCards[filter];
+                         cardsToDisplay.forEach(cardNode => addCardToGrid(cardNode));
+                         
+                         if (filter === 'posters' && cardsToDisplay.length > postersToShowInitially) {
+                             showMoreButton.style.display = 'block';
+                         } 
+                         attachLightboxListeners(gridView);
+                         attachLikeDislikeListeners(gridView); 
+                    }
+             }
+            }
+            
+            // *** CRITICAL FIX: Add Card to Grid properly ***
+            function addCardToGrid(cardNode) {
+                 const clone = cardNode.cloneNode(true);
+                 // REMOVE SWIPER CLASSES so it behaves like a normal grid item
+                 clone.classList.remove('swiper-slide');
+                 clone.style.width = ''; 
+                 clone.style.marginRight = '';
+
+                 const innerSwiperEl = clone.querySelector('.brochure-page-swiper');
+                 if (innerSwiperEl) {
+                    innerSwiperEl.classList.remove('swiper-initialized', 'swiper-horizontal', 'swiper-fade');
+                    innerSwiperEl.querySelector('.swiper-wrapper')?.removeAttribute('style');
+                    innerSwiperEl.querySelectorAll('.swiper-slide').forEach(s => s.removeAttribute('style'));
+                    gridView.appendChild(clone); 
+                    new Swiper(innerSwiperEl, innerSwiperConfig(innerSwiperEl));
+                 } else {
+                    gridView.appendChild(clone); 
+                 }
+            }
+
+            showMoreButton.addEventListener('click', () => {
+                showMoreButton.style.display = 'none';
+                gridView.classList.add('show-all');
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filterValue = btn.getAttribute('data-filter');
+                    filterPortfolio(filterValue);
+                });
+            });
+
+            // --- Lightbox & Interaction Logic ---
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            function attachLightboxListeners(parentElement) {
+                 parentElement.querySelectorAll('.design-card-image').forEach(imgContainer => {
+                     imgContainer.removeEventListener('click', openLightboxHandler); 
+                     imgContainer.addEventListener('click', openLightboxHandler);
+                 });
+            }
+            
+            function openLightboxHandler(e) {
+                 if (e.target.closest('.inner-nav-prev, .inner-nav-next, .inner-pagination')) return;
+                const fullsizeSrc = this.getAttribute('data-fullsize'); 
+                if (fullsizeSrc) { 
+                    lightboxImg.src = fullsizeSrc;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = 'auto'; }
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+             function handleLikeDislike(event) {
+                 const button = event.target.closest('.action-btn');
+                 if (!button) return; 
+                 const cardFooter = button.closest('.design-card-footer');
+                 if (!cardFooter) return;
+                 let countSpan;
+                 if (button.classList.contains('like-btn')) countSpan = cardFooter.querySelector('.like-count');
+                 else if (button.classList.contains('dislike-btn')) countSpan = cardFooter.querySelector('.dislike-count');
+                 if (countSpan) countSpan.textContent = parseInt(countSpan.textContent || '0', 10) + 1;
+             }
+             
+             function attachLikeDislikeListeners(parentElement) {
+                 parentElement.removeEventListener('click', handleLikeDislike);
+                 parentElement.addEventListener('click', handleLikeDislike);
+             }
+
+            // --- Initialize everything ---
+            initializeSwipers();
+            attachLightboxListeners(document.body); 
+            attachLikeDislikeListeners(document.body); 
+            filterPortfolio('all');
+        });
+    </script>
+</body>
+</html>

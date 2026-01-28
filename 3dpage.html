@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Models & Characters - Smilz Plz</title>
+    <meta name="description" content="Professional 3D modeling portfolio featuring character designs, props, and environments.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-accent: #FF6B35;
+            --secondary-accent: #FFB800;
+            --background-dark: #1a1a1a;
+            --background-light: #ffffff;
+            --text-dark: #2d2d2d;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --header-height: 80px;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header - matching your existing design */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--background-dark);
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--background-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 12px;
+            height: 12px;
+            background: var(--primary-accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-accent);
+            color: var(--background-light);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Hero Section */
+        .project-hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-accent);
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape2 {
+            width: 500px;
+            height: 500px;
+            background: var(--secondary-accent);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 300px;
+            height: 300px;
+            background: #ff4500;
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -50px) rotate(90deg); }
+            50% { transform: translate(-30px, 30px) rotate(180deg); }
+            75% { transform: translate(30px, 50px) rotate(270deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .project-category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid var(--primary-accent);
+            color: var(--primary-accent);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .project-title-hero {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 900;
+            color: var(--background-light);
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .project-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+        }
+
+        /* 3D Viewer Section */
+        .viewer-section {
+            padding: 100px 0;
+            background: #f5f5f5;
+        }
+
+        .viewer-container {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .model-viewer {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            position: relative;
+            cursor: grab;
+        }
+
+        .model-viewer:active {
+            cursor: grabbing;
+        }
+
+        .viewer-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .loader-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .viewer-controls {
+            padding: 30px;
+            background: #fafafa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .control-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .control-btn:hover {
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+            transform: translateY(-2px);
+        }
+
+        .control-btn.active {
+            background: var(--primary-accent);
+            border-color: var(--primary-accent);
+            color: white;
+        }
+
+        /* Model selection grid */
+        .model-grid-section {
+            padding: 100px 0;
+            background: var(--background-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--primary-accent), transparent);
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-top: 30px;
+        }
+
+        /* Filter tabs for different model categories */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--border-color);
+            background: white;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-accent);
+            color: white;
+            border-color: var(--primary-accent);
+            transform: translateY(-2px);
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        /* Individual model cards */
+        .model-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .model-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(255, 107, 53, 0.2);
+        }
+
+        .model-card-preview {
+            position: relative;
+            height: 350px;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            overflow: hidden;
+        }
+
+        /* Mini 3D preview canvas for each card */
+        .model-preview-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .model-type-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-accent);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        .model-card-content {
+            padding: 30px;
+        }
+
+        .model-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .model-card-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .model-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .model-specs {
+            display: flex;
+            gap: 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .model-spec {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .model-spec i {
+            color: var(--primary-accent);
+        }
+
+        /* Project info section */
+        .project-info-section {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .project-description h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .project-description h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: var(--primary-accent);
+            border-radius: 5px;
+        }
+
+        .project-description p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 40px;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-accent);
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15);
+        }
+
+        .feature-list i {
+            color: var(--primary-accent);
+            font-size: 1.5rem;
+            min-width: 25px;
+            margin-top: 3px;
+        }
+
+        .info-sidebar {
+            position: sticky;
+            top: 120px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .info-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card h3::before {
+            content: '';
+            width: 6px;
+            height: 35px;
+            background: var(--primary-accent);
+            border-radius: 5px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .info-value {
+            color: var(--text-light);
+            text-align: right;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--primary-accent) 0%, #ff8c5a 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-card h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .cta-card h3::before {
+            display: none;
+        }
+
+        .cta-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-accent);
+            padding: 14px 32px;
+            font-weight: 700;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--background-dark);
+            color: var(--background-light);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-accent);
+        }
+
+        .footer-email {
+            color: var(--background-light);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-email:hover {
+            color: var(--primary-accent);
+        }
+
+        .footer-social a {
+            color: var(--background-light);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary-accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .back-button i {
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .model-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .info-sidebar {
+                position: static;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .project-hero {
+                padding: 120px 0 60px;
+            }
+
+            .model-viewer {
+                height: 400px;
+            }
+
+            .viewer-controls {
+                flex-direction: column;
+            }
+
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-title-hero {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+          .logo-circle, .shape {
+            animation: none;
+          }
+          .model-card:hover {
+            transform: none;
+          }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">
+                <span class="logo-circle"></span>Smilz Plz.
+            </a>
+            <a href="mailto:arishnatarajan29@gmail.com" class="btn btn-primary">Let's Collaborate</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="hero-bg-shapes">
+                <div class="shape shape1"></div>
+                <div class="shape shape2"></div>
+                <div class="shape shape3"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="project-category-badge">
+                        <i class="fas fa-cube"></i>
+                        3D MODELING PORTFOLIO
+                    </div>
+                    <h1 class="project-title-hero">3D Models & Characters</h1>
+                    <p class="project-subtitle">Interactive showcase of character designs, props, and environments</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="viewer-section">
+            <div class="container">
+                <div class="viewer-container">
+                    <div class="model-viewer" id="mainViewer">
+                        <div class="viewer-loading" id="viewerLoading">
+                            <div class="loader-spinner"></div>
+                            <span>Loading 3D Model...</span>
+                        </div>
+                    </div>
+                    <div class="viewer-controls">
+                        <div class="control-group">
+                            <button class="control-btn active" id="rotateBtn">
+                                <i class="fas fa-sync-alt"></i> Auto Rotate
+                            </button>
+                            <button class="control-btn" id="wireframeBtn">
+                                <i class="fas fa-border-all"></i> Wireframe
+                            </button>
+                            <button class="control-btn" id="resetBtn">
+                                <i class="fas fa-undo"></i> Reset View
+                            </button>
+                        </div>
+                        <div class="control-group">
+                            <span style="color: var(--text-light); font-size: 0.9rem;">
+                                <i class="fas fa-mouse"></i> Drag to rotate • Scroll to zoom
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="model-grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Model Gallery</h2>
+                    <p class="section-subtitle">Click any model to view it in the interactive 3D viewer above</p>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All Models</button>
+                    <button class="filter-btn" data-filter="characters">Characters</button>
+                    <button class="filter-btn" data-filter="props">Props</button>
+                    <button class="filter-btn" data-filter="environments">Environments</button>
+                </div>
+
+                <div class="model-grid" id="modelGrid">
+                    </div>
+            </div>
+        </section>
+
+        <section class="project-info-section">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="project-description">
+                        <h2>3D Modeling Approach</h2>
+                        <p>My 3D modeling work focuses on creating detailed, optimized assets suitable for games, animation, and visualization. Each model is crafted with attention to topology, efficient polygon usage, and proper UV mapping to ensure they perform well in real-time applications.</p>
+                        
+                        <p>I specialize in character modeling with a focus on stylized designs that balance visual appeal with technical performance. From initial concept sketches to final textured models, every stage of the process is executed with precision and creativity.</p>
+
+                        <p>The workflow includes high-poly sculpting for detail capture, retopology for optimized geometry, UV unwrapping for texture application, and PBR texturing for realistic material properties. This ensures that each model looks great and functions efficiently in its intended platform.</p>
+
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i><span>Character design and modeling with clean topology</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Game-ready assets optimized for real-time rendering</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>PBR texturing workflow for photorealistic materials</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Rigging and basic animation setup</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>Environment design and prop creation</span></li>
+                            <li><i class="fas fa-check-circle"></i><span>UV mapping and texture optimization</span></li>
+                        </ul>
+                    </div>
+
+                    <aside class="info-sidebar">
+                        <div class="info-card">
+                            <h3>Technical Details</h3>
+                            <div class="info-item">
+                                <span class="info-label">Total Models</span>
+                                <span class="info-value">30+ Assets</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Specialization</span>
+                                <span class="info-value">Character Design</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Poly Count</span>
+                                <span class="info-value">Optimized for Games</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Software</span>
+                                <span class="info-value">Blender<br>ZBrush<br>Substance Painter</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Export Formats</span>
+                                <span class="info-value">FBX, OBJ, GLTF</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Experience</span>
+                                <span class="info-value">3+ Years</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card cta-card">
+                            <h3>Need 3D Assets?</h3>
+                            <p>Let's bring your ideas to life with professional 3D modeling and character design.</p>
+                            <a href="mailto:arishnatarajan29@gmail.com" class="btn btn-white">Start a Project</a>
+                        </div>
+                    </aside>
+                </div>
+
+                <div style="text-align: center;">
+                    <a href="index.html#projects" class="btn btn-primary back-button">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to All Projects
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">
+                        <span class="logo-circle"></span>Smilz Plz.
+                    </a>
+                    <p>Bringing stories to life through AI, animation, and code.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Get in Touch</h4>
+                    <p>Ready to collaborate?</p>
+                    <a href="mailto:arishnatarajan29@gmail.com" class="footer-email">arishnatarajan29@gmail.com</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Me</h4>
+                    <a href="https://github.com/ArishkumarN" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smilz Plz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <script>
+        // ============================================
+        // 3D MODEL DATA - Define your model catalog
+        // ============================================
+        const models = [
+            {
+                id: 1,
+                title: "Stylized Character Hero",
+                description: "Low-poly stylized character with clean topology, perfect for games and animation.",
+                category: "characters",
+                type: "Character",
+                polyCount: "8.5K",
+                format: "FBX",
+                color: 0xff6b35,
+                shape: 'character'
+            },
+            {
+                id: 2,
+                title: "Sci-Fi Weapon",
+                description: "Futuristic weapon design with modular components and detailed textures.",
+                category: "props",
+                type: "Prop",
+                polyCount: "12K",
+                format: "OBJ",
+                color: 0x4a90e2,
+                shape: 'weapon'
+            },
+            {
+                id: 3,
+                title: "Fantasy Environment",
+                description: "Modular environment kit with medieval fantasy aesthetic.",
+                category: "environments",
+                type: "Environment",
+                polyCount: "25K",
+                format: "GLTF",
+                color: 0x50c878,
+                shape: 'environment'
+            },
+            {
+                id: 4,
+                title: "Cartoon Character",
+                description: "Expressive cartoon character with exaggerated features and vibrant colors.",
+                category: "characters",
+                type: "Character",
+                polyCount: "6K",
+                format: "FBX",
+                color: 0xffb800,
+                shape: 'character'
+            },
+            {
+                id: 5,
+                title: "Mechanical Robot",
+                description: "Detailed robot design with mechanical joints and metallic materials.",
+                category: "characters",
+                type: "Character",
+                polyCount: "15K",
+                format: "FBX",
+                color: 0x808080,
+                shape: 'robot'
+            },
+            {
+                id: 6,
+                title: "Medieval Sword",
+                description: "Hand-crafted medieval sword with ornate details and realistic wear.",
+                category: "props",
+                type: "Prop",
+                polyCount: "5K",
+                format: "OBJ",
+                color: 0xc0c0c0,
+                shape: 'sword'
+            },
+            {
+                id: 7,
+                title: "Magic Crystal",
+                description: "Glowing crystal prop with translucent materials and particle effects.",
+                category: "props",
+                type: "Prop",
+                polyCount: "3K",
+                format: "FBX",
+                color: 0x9d4edd,
+                shape: 'crystal'
+            },
+            {
+                id: 8,
+                title: "Urban Building",
+                description: "Modern urban building with modular pieces for city construction.",
+                category: "environments",
+                type: "Environment",
+                polyCount: "20K",
+                format: "GLTF",
+                color: 0x8b4513,
+                shape: 'building'
+            },
+            {
+                id: 9,
+                title: "Creature Design",
+                description: "Original creature character with unique anatomy and detailed textures.",
+                category: "characters",
+                type: "Character",
+                polyCount: "18K",
+                format: "FBX",
+                color: 0x06d6a0,
+                shape: 'creature'
+            }
+        ];
+
+        // ============================================
+        // 3D VIEWER GLOBALS
+        // ============================================
+        let mainScene, mainCamera, mainRenderer, mainMesh, mainControls;
+        let controls = { wireframe: false };
+        let isMainViewerInitialized = false;
+
+        // *** PERFORMANCE FIX: Store all mini-previews here to be rendered in ONE loop ***
+        const miniPreviews = [];
+
+        // ============================================
+        // MAIN 3D VIEWER SETUP
+        // ============================================
+        function initMainViewer() {
+            const viewerContainer = document.getElementById('mainViewer');
+            const loading = document.getElementById('viewerLoading');
+            
+            // Scene setup
+            mainScene = new THREE.Scene();
+            mainScene.background = new THREE.Color(0x1a1a1a);
+            
+            // Camera setup
+            const aspect = viewerContainer.clientWidth / viewerContainer.clientHeight;
+            mainCamera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
+            mainCamera.position.set(5, 3, 5);
+            mainCamera.lookAt(0, 0, 0);
+            
+            // Renderer setup
+            mainRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            mainRenderer.setSize(viewerContainer.clientWidth, viewerContainer.clientHeight);
+            mainRenderer.setPixelRatio(window.devicePixelRatio);
+            mainRenderer.shadowMap.enabled = true;
+            viewerContainer.appendChild(mainRenderer.domElement);
+            
+            // Lighting setup - professional 3-point lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            mainScene.add(ambientLight);
+            
+            const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            keyLight.position.set(5, 5, 5);
+            keyLight.castShadow = true;
+            mainScene.add(keyLight);
+            
+            const fillLight = new THREE.DirectionalLight(0x4a90e2, 0.3);
+            fillLight.position.set(-5, 0, -5);
+            mainScene.add(fillLight);
+            
+            const backLight = new THREE.DirectionalLight(0xff6b35, 0.5);
+            backLight.position.set(0, 5, -5);
+            mainScene.add(backLight);
+            
+            // Add grid helper for spatial reference
+            const gridHelper = new THREE.GridHelper(10, 10, 0x444444, 0x222222);
+            mainScene.add(gridHelper);
+            
+            // *** OPTIMIZATION: Replaced manual controls with OrbitControls ***
+            mainControls = new THREE.OrbitControls(mainCamera, mainRenderer.domElement);
+            mainControls.enableDamping = true; // Makes movement smoother
+            mainControls.dampingFactor = 0.05;
+            mainControls.autoRotate = true; // Use controls autorotate
+            mainControls.autoRotateSpeed = 1.5;
+            
+            // Load first model
+            loadModelIntoMainViewer(models[0]);
+            
+            // Hide loading indicator
+            setTimeout(() => {
+                loading.style.display = 'none';
+            }, 500); // Fake load time
+            
+            isMainViewerInitialized = true;
+            
+            // *** PERFORMANCE FIX: Call the single, unified animation loop ***
+            animate();
+        }
+
+        // ============================================
+        // PROCEDURAL MODEL GENERATION
+        // (This is your original code, it's great!)
+        // ============================================
+        function createProceduralModel(modelData) {
+            const group = new THREE.Group();
+            
+            switch(modelData.shape) {
+                case 'character':
+                    const bodyGeometry = new THREE.CapsuleGeometry(0.5, 1.5, 4, 8);
+                    const bodyMaterial = new THREE.MeshPhongMaterial({ 
+                        color: modelData.color,
+                        shininess: 30
+                    });
+                    const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+                    body.position.y = 0.75;
+                    group.add(body);
+                    
+                    const headGeometry = new THREE.SphereGeometry(0.4, 16, 16);
+                    const head = new THREE.Mesh(headGeometry, bodyMaterial);
+                    head.position.y = 2;
+                    group.add(head);
+                    
+                    const armGeometry = new THREE.CylinderGeometry(0.15, 0.15, 1.2, 8);
+                    const leftArm = new THREE.Mesh(armGeometry, bodyMaterial);
+                    leftArm.position.set(-0.7, 1, 0);
+                    leftArm.rotation.z = Math.PI / 6;
+                    group.add(leftArm);
+                    
+                    const rightArm = leftArm.clone();
+                    rightArm.position.x = 0.7;
+                    rightArm.rotation.z = -Math.PI / 6;
+                    group.add(rightArm);
+                    
+                    const legGeometry = new THREE.CylinderGeometry(0.2, 0.15, 1.5, 8);
+                    const leftLeg = new THREE.Mesh(legGeometry, bodyMaterial);
+                    leftLeg.position.set(-0.3, -0.75, 0);
+                    group.add(leftLeg);
+                    
+                    const rightLeg = leftLeg.clone();
+                    rightLeg.position.x = 0.3;
+                    group.add(rightLeg);
+                    break;
+                    
+                case 'robot':
+                    const torsoGeometry = new THREE.BoxGeometry(1.2, 1.5, 0.8);
+                    const metalMaterial = new THREE.MeshPhongMaterial({ 
+                        color: modelData.color,
+                        shininess: 100,
+                        specular: 0xffffff
+                    });
+                    const torso = new THREE.Mesh(torsoGeometry, metalMaterial);
+                    torso.position.y = 0.75;
+                    group.add(torso);
+                    
+                    const robotHeadGeometry = new THREE.BoxGeometry(0.7, 0.7, 0.7);
+                    const robotHead = new THREE.Mesh(robotHeadGeometry, metalMaterial);
+                    robotHead.position.y = 2;
+                    group.add(robotHead);
+                    
+                    const eyeGeometry = new THREE.SphereGeometry(0.1, 8, 8);
+                    const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+                    const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+                    leftEye.position.set(-0.2, 2, 0.36);
+                    group.add(leftEye);
+                    
+                    const rightEye = leftEye.clone();
+                    rightEye.position.x = 0.2;
+                    group.add(rightEye);
+                    
+                    const robotArmGeometry = new THREE.BoxGeometry(0.3, 1.2, 0.3);
+                    const leftRobotArm = new THREE.Mesh(robotArmGeometry, metalMaterial);
+                    leftRobotArm.position.set(-0.75, 0.75, 0);
+                    group.add(leftRobotArm);
+                    
+                    const rightRobotArm = leftRobotArm.clone();
+                    rightRobotArm.position.x = 0.75;
+                    group.add(rightRobotArm);
+                    break;
+                    
+                case 'weapon':
+                    const handleGeometry = new THREE.CylinderGeometry(0.1, 0.1, 1.5, 8);
+                    const weaponMaterial = new THREE.MeshPhongMaterial({ 
+                        color: modelData.color,
+                        shininess: 80
+                    });
+                    const handle = new THREE.Mesh(handleGeometry, weaponMaterial);
+                    handle.rotation.z = Math.PI / 2;
+                    group.add(handle);
+                    
+                    const bladeGeometry = new THREE.BoxGeometry(2, 0.3, 0.1);
+                    const blade = new THREE.Mesh(bladeGeometry, weaponMaterial);
+                    blade.position.x = 1.5;
+                    group.add(blade);
+                    
+                    const coreGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+                    const coreMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+                    const core = new THREE.Mesh(coreGeometry, coreMaterial);
+                    core.position.x = 0.5;
+                    group.add(core);
+                    break;
+                    
+                case 'sword':
+                    const swordHandleGeometry = new THREE.CylinderGeometry(0.08, 0.08, 0.8, 8);
+                    const swordMaterial = new THREE.MeshPhongMaterial({ 
+                        color: modelData.color,
+                        shininess: 90
+                    });
+                    const swordHandle = new THREE.Mesh(swordHandleGeometry, swordMaterial);
+                    group.add(swordHandle);
+                    
+                    const swordBladeGeometry = new THREE.BoxGeometry(0.15, 2, 0.05);
+                    const swordBlade = new THREE.Mesh(swordBladeGeometry, swordMaterial);
+                    swordBlade.position.y = 1.4;
+                    group.add(swordBlade);
+                    
+                    const guardGeometry = new THREE.BoxGeometry(0.8, 0.1, 0.1);
+                    const guard = new THREE.Mesh(guardGeometry, swordMaterial);
+                    guard.position.y = 0.4;
+                    group.add(guard);
+                    break;
+                    
+                case 'crystal':
+                    const crystalGeometry = new THREE.OctahedronGeometry(1, 0);
+                    const crystalMaterial = new THREE.MeshPhongMaterial({ 
+                        color: modelData.color,
+                        shininess: 100,
+                        transparent: true,
+                        opacity: 0.8,
+                        emissive: modelData.color,
+                        emissiveIntensity: 0.3
+                    });
+                    const crystal = new THREE.Mesh(crystalGeometry, crystalMaterial);
+                    crystal.position.y = 1;
+                    group.add(crystal);
+                    
+                    const glowGeometry = new THREE.SphereGeometry(1.2, 16, 16);
+                    const glowMaterial = new THREE.MeshBasicMaterial({ 
+                        color: modelData.color,
+                        transparent: true,
+                        opacity: 0.2
+                    });
+                    const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+                    glow.position.y = 1;
+                    group.add(glow);
+                    break;
+                    
+                case 'environment':
+                    const trunkGeometry = new THREE.CylinderGeometry(0.3, 0.4, 2, 8);
+                    const trunkMaterial = new THREE.MeshPhongMaterial({ color: 0x8b4513 });
+                    const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+                    trunk.position.y = 1;
+                    group.add(trunk);
+                    
+                    const foliageGeometry = new THREE.ConeGeometry(1.5, 2, 8);
+                    const foliageMaterial = new THREE.MeshPhongMaterial({ color: modelData.color });
+                    const foliage = new THREE.Mesh(foliageGeometry, foliageMaterial);
+                    foliage.position.y = 2.5;
+                    group.add(foliage);
+                    
+                    const foliage2 = foliage.clone();
+                    foliage2.position.y = 3.2;
+                    foliage2.scale.set(0.7, 0.7, 0.7);
+                    group.add(foliage2);
+                    break;
+                    
+                case 'building':
+                    const buildingGeometry = new THREE.BoxGeometry(2, 3, 2);
+                    const buildingMaterial = new THREE.MeshPhongMaterial({ color: modelData.color });
+                    const building = new THREE.Mesh(buildingGeometry, buildingMaterial);
+                    building.position.y = 1.5;
+                    group.add(building);
+                    
+                    const windowGeometry = new THREE.BoxGeometry(0.3, 0.4, 0.1);
+                    const windowMaterial = new THREE.MeshBasicMaterial({ color: 0xffff00 });
+                    for(let floor = 0; floor < 5; floor++) {
+                        for(let col = 0; col < 3; col++) {
+                            const window1 = new THREE.Mesh(windowGeometry, windowMaterial);
+                            window1.position.set(-0.6 + col * 0.6, 0.3 + floor * 0.5, 1.01);
+                            group.add(window1);
+                        }
+                    }
+                    break;
+                    
+                case 'creature':
+                    const creatureBodyGeometry = new THREE.SphereGeometry(0.8, 16, 16);
+                    const creatureMaterial = new THREE.MeshPhongMaterial({ 
+                        color: modelData.color,
+                        shininess: 40
+                    });
+                    const creatureBody = new THREE.Mesh(creatureBodyGeometry, creatureMaterial);
+                    creatureBody.scale.set(1, 0.7, 1.3);
+                    creatureBody.position.y = 0.5;
+                    group.add(creatureBody);
+                    
+                    const creatureHeadGeometry = new THREE.SphereGeometry(0.5, 16, 16);
+                    const creatureHead = new THREE.Mesh(creatureHeadGeometry, creatureMaterial);
+                    creatureHead.position.set(0, 0.8, 0.8);
+                    group.add(creatureHead);
+                    
+                    const hornGeometry = new THREE.ConeGeometry(0.15, 0.6, 8);
+                    const leftHorn = new THREE.Mesh(hornGeometry, creatureMaterial);
+                    leftHorn.position.set(-0.3, 1.2, 0.8);
+                    leftHorn.rotation.z = -Math.PI / 6;
+                    group.add(leftHorn);
+                    
+                    const rightHorn = leftHorn.clone();
+                    rightHorn.position.x = 0.3;
+                    rightHorn.rotation.z = Math.PI / 6;
+                    group.add(rightHorn);
+                    break;
+            }
+            
+            return group;
+        }
+
+        function loadModelIntoMainViewer(modelData) {
+            // Remove existing model
+            if (mainMesh) {
+                mainScene.remove(mainMesh);
+            }
+            
+            // Create and add new model
+            mainMesh = createProceduralModel(modelData);
+            mainScene.add(mainMesh);
+            
+            // Reset camera
+            if (mainControls) {
+                mainControls.reset();
+            }
+        }
+
+        // ============================================
+        // *** UNIFIED ANIMATION LOOP ***
+        // (This single loop drives everything)
+        // ============================================
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // 1. Update main viewer
+            if (mainControls) {
+                mainControls.update(); // Update orbit controls
+            }
+            if (mainRenderer) {
+                mainRenderer.render(mainScene, mainCamera);
+            }
+
+            // 2. Update all mini-previews
+            miniPreviews.forEach(preview => {
+                // Spin the model
+                preview.mesh.rotation.y += 0.01;
+                
+                // *** RESIZE FIX: Check if canvas size changed and update renderer ***
+                const canvas = preview.renderer.domElement;
+                const width = canvas.clientWidth;
+                const height = canvas.clientHeight;
+
+                if (canvas.width !== width || canvas.height !== height) {
+                    // Update renderer and camera
+                    preview.renderer.setSize(width, height, false);
+                    preview.camera.aspect = width / height;
+                    preview.camera.updateProjectionMatrix();
+                }
+
+                // Render the mini-scene
+                preview.renderer.render(preview.scene, preview.camera);
+            });
+        }
+
+        // ============================================
+        // CONTROL BUTTONS
+        // (Now linked to OrbitControls)
+        // ============================================
+        document.getElementById('rotateBtn').addEventListener('click', function() {
+            if (mainControls) {
+                mainControls.autoRotate = !mainControls.autoRotate;
+                this.classList.toggle('active');
+            }
+        });
+
+        document.getElementById('wireframeBtn').addEventListener('click', function() {
+            controls.wireframe = !controls.wireframe;
+            this.classList.toggle('active');
+            
+            if (mainMesh) {
+                mainMesh.traverse((child) => {
+                    if (child instanceof THREE.Mesh) {
+                        child.material.wireframe = controls.wireframe;
+                    }
+                });
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (mainControls) {
+                mainControls.reset();
+                mainControls.autoRotate = true;
+                document.getElementById('rotateBtn').classList.add('active');
+            }
+        });
+
+        // ============================================
+        // MODEL CARD GENERATION
+        // ============================================
+        function generateModelCards() {
+            const grid = document.getElementById('modelGrid');
+            
+            models.forEach(model => {
+                const card = document.createElement('div');
+                card.className = 'model-card';
+                card.setAttribute('data-category', model.category);
+                
+                card.innerHTML = `
+                    <div class="model-card-preview">
+                        <canvas class="model-preview-canvas" id="preview-${model.id}"></canvas>
+                        <span class="model-type-badge">${model.type}</span>
+                    </div>
+                    <div class="model-card-content">
+                        <h3 class="model-card-title">${model.title}</h3>
+                        <p class="model-card-description">${model.description}</p>
+                        <div class="model-card-footer">
+                            <div class="model-specs">
+                                <div class="model-spec">
+                                    <i class="fas fa-cube"></i>
+                                    <span>${model.polyCount}</span>
+                                </div>
+                                <div class="model-spec">
+                                    <i class="fas fa-file"></i>
+                                    <span>${model.format}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    loadModelIntoMainViewer(model);
+                    // Scroll to the main viewer section smoothly
+                    document.querySelector('.viewer-section').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+                
+                grid.appendChild(card);
+                
+                // Initialize mini preview for this card
+                initMiniPreview(model);
+            });
+        }
+
+        // ============================================
+        // MINI 3D PREVIEWS IN CARDS
+        // *** PERFORMANCE FIX: This function now *only* sets up the scene.
+        // The animate() loop handles all rendering. ***
+        // ============================================
+        function initMiniPreview(modelData) {
+            const canvas = document.getElementById(`preview-${modelData.id}`);
+            if (!canvas) return;
+            
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x2d2d2d);
+            
+            // Use clientWidth/Height to set initial size
+            const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+            camera.position.set(3, 2, 3);
+            camera.lookAt(0, 0, 0);
+            
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            // Size is set in the animation loop to handle resizing
+            
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(3, 3, 3);
+            scene.add(directionalLight);
+            
+            const mesh = createProceduralModel(modelData);
+            scene.add(mesh);
+
+            // Add this preview to the global array
+            miniPreviews.push({
+                canvas,
+                scene,
+                camera,
+                renderer,
+                mesh
+            });
+        }
+
+        // ============================================
+        // FILTER FUNCTIONALITY
+        // ============================================
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                const modelCards = document.querySelectorAll('.model-card');
+
+                modelCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // RESPONSIVE HANDLING
+        // ============================================
+        window.addEventListener('resize', () => {
+            if (isMainViewerInitialized) {
+                // Update main viewer
+                const viewerContainer = document.getElementById('mainViewer');
+                const aspect = viewerContainer.clientWidth / viewerContainer.clientHeight;
+                mainCamera.aspect = aspect;
+                mainCamera.updateProjectionMatrix();
+                mainRenderer.setSize(viewerContainer.clientWidth, viewerContainer.clientHeight);
+            }
+            // Mini-previews are resized automatically inside the animate() loop
+        });
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('load', () => {
+            initMainViewer();
+            generateModelCards();
+        });
+    </script>
+</body>
+</html>
